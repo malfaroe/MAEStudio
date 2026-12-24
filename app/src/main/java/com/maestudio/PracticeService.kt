@@ -25,21 +25,24 @@ class PracticeService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        val manager = getSystemService(NotificationManager::class.java)
-        manager.createNotificationChannel(
-            NotificationChannel(CHANNEL_ID, "Práctica en curso", NotificationManager.IMPORTANCE_LOW)
-        )
+        // Los canales de notificacion existen desde Android 8; antes se ignora.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            manager.createNotificationChannel(
+                NotificationChannel(CHANNEL_ID, "Práctica en curso", NotificationManager.IMPORTANCE_LOW)
+            )
+        }
 
         val open = PendingIntent.getActivity(
             this, 0,
             Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
-            PendingIntent.FLAG_IMMUTABLE
+            PENDING_FLAGS
         )
         // La practica sigue aunque se cierre la app, asi que se puede detener desde aqui.
         val stop = PendingIntent.getBroadcast(
             this, 1,
             Intent(this, StopReceiver::class.java),
-            PendingIntent.FLAG_IMMUTABLE
+            PENDING_FLAGS
         )
         val notification = NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_media_play)
@@ -87,5 +90,7 @@ class PracticeService : Service() {
         const val CHANNEL_ID = "practice"
         const val NOTIFICATION_ID = 1
         const val MAX_WAKE_MS = 4 * 60 * 60 * 1000L
+        // FLAG_IMMUTABLE es de Android 6.
+        val PENDING_FLAGS = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) PendingIntent.FLAG_IMMUTABLE else 0
     }
 }

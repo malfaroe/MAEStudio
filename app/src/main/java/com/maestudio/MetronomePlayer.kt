@@ -1,7 +1,7 @@
 package com.maestudio
 
-import android.media.AudioAttributes
 import android.media.AudioFormat
+import android.media.AudioManager
 import android.media.AudioTrack
 import android.os.Handler
 import android.os.Looper
@@ -71,25 +71,14 @@ class MetronomePlayer {
         session += 1
     }
 
+    // Constructor clasico: AudioTrack.Builder no existe antes de Android 6.
     private fun openTrack(bufferBytes: Int): AudioTrack? = try {
-        AudioTrack.Builder()
-            .setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_MEDIA)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                    .build()
-            )
-            .setAudioFormat(
-                AudioFormat.Builder()
-                    .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-                    .setSampleRate(rate)
-                    .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
-                    .build()
-            )
-            .setBufferSizeInBytes(bufferBytes)
-            .setTransferMode(AudioTrack.MODE_STREAM)
-            .build()
-            .apply { play() }
+        @Suppress("DEPRECATION")
+        AudioTrack(
+            AudioManager.STREAM_MUSIC, rate,
+            AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT,
+            bufferBytes, AudioTrack.MODE_STREAM
+        ).apply { play() }
     } catch (_: Exception) {
         null
     }

@@ -9,6 +9,7 @@ import android.content.res.ColorStateList
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Environment
 import android.os.PowerManager
 import android.provider.Settings
 import android.view.View
@@ -16,6 +17,7 @@ import android.view.WindowManager
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
 import androidx.core.widget.doAfterTextChanged
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -24,6 +26,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.tabs.TabLayout
 import com.maestudio.PracticeEngine.Phase
 import com.maestudio.databinding.ActivityMainBinding
+import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -255,9 +258,25 @@ class MainActivity : AppCompatActivity(), PracticeEngine.Listener {
 
         b.btnExport.setOnClickListener {
             val date = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
-            exportLauncher.launch("maestudio-respaldo-$date.json")
+            val name = "maestudio-respaldo-$date.json"
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+                exportLauncher.launch(name)
+            } else {
+                val dir = legacyBackupDir().apply { mkdirs() }
+                exportTo(Uri.fromFile(File(dir, name)), "Respaldo guardado en Download/$name")
+            }
         }
-        b.btnImport.setOnClickListener { importLauncher.launch(arrayOf("*/*")) }
+        b.btnImport.setOnClickListener {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+                importLauncher.launch(arrayOf("*/*"))
+            } else {
+                val latest = legacyBackupDir()
+                    .listFiles { f -> f.name.startsWith("maestudio-respaldo-") && f.name.endsWith(".json") }
+                    ?.maxByOrNull { it.lastModified() }
+                if (latest != null) confirmImport(Uri.fromFile(latest))
+                else showMessage("No hay respaldos en la carpeta Download")
+            }
+        }
     }
 
     private fun updateHistoryEmpty() {
@@ -265,13 +284,19 @@ class MainActivity : AppCompatActivity(), PracticeEngine.Listener {
         b.rvHistory.visibility      = if (sessions.isEmpty()) View.GONE else View.VISIBLE
     }
 
-    private fun exportTo(uri: Uri) {
+    // Android 4.1-4.3 no tiene selector de documentos: el respaldo va y viene de Download.
+    private fun legacyBackupDir(): File =
+        Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+
+    private fun colorOf(id: Int) = ContextCompat.getColor(this, id)
+
+    private fun exportTo(uri: Uri, savedMessage: String = "Respaldo guardado") {
         try {
             val json = store.exportJson(logEntries, b.etSessionNotes.text.toString(), sessions)
             val out = contentResolver.openOutputStream(uri, "wt")
                 ?: throw IllegalStateException("No se pudo abrir el archivo")
             out.use { it.write(json.toByteArray()) }
-            showMessage("Respaldo guardado")
+            showMessage(savedMessage)
         } catch (_: Exception) {
             showMessage("No se pudo guardar el respaldo")
         }
@@ -364,7 +389,7 @@ class MainActivity : AppCompatActivity(), PracticeEngine.Listener {
         val remaining = engine.remaining
         b.tvCountdown.text = "%02d:%02d".format(remaining / 60, remaining % 60)
         b.tvCycle.text     = "Ciclo ${engine.currentCycle} / ${engine.totalCycles}"
-        val color = if (phase == Phase.WORK) getColor(R.color.work) else getColor(R.color.rest)
+        val color = if (phase == Phase.WORK) colorOf(R.color.work) else colorOf(R.color.rest)
         b.tvPhase.text     = if (phase == Phase.WORK) "TRABAJO" else "DESCANSO"
         b.tvPhase.setTextColor(color)
         b.tvCountdown.setTextColor(color)
@@ -372,9 +397,9 @@ class MainActivity : AppCompatActivity(), PracticeEngine.Listener {
 
     private fun setTabataButton(stop: Boolean) {
         b.btnTabata.text = if (stop) "DETENER" else "INICIAR"
-        b.btnTabata.backgroundTintList = ColorStateList.valueOf(
-            getColor(if (stop) R.color.btn_stop else R.color.btn_start)
-        )
+        ViewCompat.setBackgroundTintList(b.btnTabata, ColorStateList.valueOf(
+            colorOf(if (stop) R.color.btn_stop else R.color.btn_start)
+        ))
     }
 
     // ── Metronome setup ───────────────────────────────────────────────────────
@@ -433,11 +458,11 @@ class MainActivity : AppCompatActivity(), PracticeEngine.Listener {
         )
         map.forEach { (sig, btn) ->
             val active = sig == selectedFigura
-            btn.backgroundTintList = ColorStateList.valueOf(
-                if (active) getColor(R.color.work) else android.graphics.Color.TRANSPARENT
-            )
+            ViewCompat.setBackgroundTintList(btn, ColorStateList.valueOf(
+                if (active) colorOf(R.color.work) else android.graphics.Color.TRANSPARENT
+            ))
             btn.setTextColor(
-                if (active) getColor(R.color.text_primary) else getColor(R.color.text_secondary)
+                if (active) colorOf(R.color.text_primary) else colorOf(R.color.text_secondary)
             )
         }
     }
@@ -464,9 +489,9 @@ class MainActivity : AppCompatActivity(), PracticeEngine.Listener {
 
     private fun setMetroButton(stop: Boolean) {
         b.btnMetro.text = if (stop) "DETENER" else "INICIAR"
-        b.btnMetro.backgroundTintList = ColorStateList.valueOf(
-            getColor(if (stop) R.color.btn_stop else R.color.btn_start)
-        )
+        ViewCompat.setBackgroundTintList(b.btnMetro, ColorStateList.valueOf(
+            colorOf(if (stop) R.color.btn_stop else R.color.btn_start)
+        ))
     }
 
     // ── Segundo plano ────────────────────────────────────────────────────────
@@ -489,8 +514,10 @@ class MainActivity : AppCompatActivity(), PracticeEngine.Listener {
     // Algunas marcas (Samsung, Xiaomi, Huawei...) cierran apps en segundo plano aun
     // con el servicio activo; quedar fuera del ahorro de bateria lo evita. Se pide una vez.
     private fun askBatteryExemption() {
+        // La exencion de ahorro de bateria existe desde Android 6.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return
         val prefs = getSharedPreferences(SETTINGS, Context.MODE_PRIVATE)
-        val power = getSystemService(PowerManager::class.java)
+        val power = getSystemService(Context.POWER_SERVICE) as PowerManager
         if (prefs.getBoolean("askedBattery", false) || power.isIgnoringBatteryOptimizations(packageName)) return
         prefs.edit().putBoolean("askedBattery", true).apply()
         MaterialAlertDialogBuilder(this)
