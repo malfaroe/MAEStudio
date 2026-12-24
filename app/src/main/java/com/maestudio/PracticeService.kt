@@ -12,7 +12,6 @@ import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
 import androidx.core.app.NotificationCompat
-import androidx.core.app.ServiceCompat
 
 /**
  * Mantiene vivo el proceso mientras el metronomo o el Tabata estan activos, para que
@@ -54,12 +53,12 @@ class PracticeService : Service() {
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
             .build()
 
-        val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
+        // ServiceCompat.startForeground no existe en core 1.9 (la ultima con API 16)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
         } else {
-            0
+            startForeground(NOTIFICATION_ID, notification)
         }
-        ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, type)
 
         if (wakeLock == null) {
             val power = getSystemService(Context.POWER_SERVICE) as PowerManager
