@@ -15,7 +15,6 @@ class MetronomePlayer {
     @Volatile var accelerando = 0.0f
     @Volatile var beatsPerBar = 4
     @Volatile var accentBeats: Set<Int> = emptySet()   // beat indices (0-based) that get accent click
-    @Volatile var secondaryBeats: Set<Int> = emptySet() // beat indices with the softer secondary accent
 
     var onBpmChanged: ((Float) -> Unit)? = null
 
@@ -29,7 +28,6 @@ class MetronomePlayer {
     private val rate       = 44100
     private val clickBuf    = buildClick()
     private val accentBuf   = buildAccent()
-    private val secondaryBuf = buildSecondary()
     private val mainHandler = Handler(Looper.getMainLooper())
 
     // Normal beat: 1131 Hz, fast decay.
@@ -55,20 +53,6 @@ class MetronomePlayer {
         for (i in 0 until n) {
             val env = (if (i < attack) i.toDouble() / attack else 1.0) * exp(-25.0 * i / n)
             val raw = env * sin(2.0 * PI * 1800.0 * i / rate) * cap * 4.0
-            buf[i]  = raw.coerceIn(-cap, cap).toInt().toShort()
-        }
-        return buf
-    }
-
-    // Secondary accent (6/8 beat 4): 1450 Hz, between click and accent.
-    private fun buildSecondary(): ShortArray {
-        val n      = rate * 150 / 1000
-        val buf    = ShortArray(n)
-        val attack = (rate * 0.002).toInt()
-        val cap    = Short.MAX_VALUE.toDouble()
-        for (i in 0 until n) {
-            val env = (if (i < attack) i.toDouble() / attack else 1.0) * exp(-28.0 * i / n)
-            val raw = env * sin(2.0 * PI * 1450.0 * i / rate) * cap * 4.0
             buf[i]  = raw.coerceIn(-cap, cap).toInt().toShort()
         }
         return buf
@@ -123,11 +107,8 @@ class MetronomePlayer {
                 if (phase >= spb) {
                     phase -= spb
                     // Choose accent or normal buffer for this beat
-                    activeBuf = when (beatInBar) {
-                        in accentBeats    -> accentBuf
-                        in secondaryBeats -> secondaryBuf
-                        else              -> clickBuf
-                    }
+                    val accents = accentBeats
+                    activeBuf = if (accents.isNotEmpty() && beatInBar in accents) accentBuf else clickBuf
                     clickPos = 0
                     beatCount++
                     val bpb = beatsPerBar.coerceAtLeast(1)

@@ -56,13 +56,11 @@ class MainActivity : AppCompatActivity(), PracticeEngine.Listener {
     private var accel          = 0f
     private var selectedFigura = ""   // empty = libre (no accent)
 
-    // (tiempos por compas, acento fuerte, acento secundario). En 6/8 el tiempo 4 lleva
-    // un acento distinto del 1; con el mismo sonido se confundia con dos compases de 3/4.
-    private val figuras: Map<String, Triple<Int, Set<Int>, Set<Int>>> = mapOf(
-        "4/4" to Triple(4, setOf(0), emptySet()),
-        "3/4" to Triple(3, setOf(0), emptySet()),
-        "6/8" to Triple(6, setOf(0), setOf(3)),
-        "5/4" to Triple(5, setOf(0), emptySet())
+    private val figuras = mapOf(
+        "4/4" to Pair(4, setOf(0)),
+        "3/4" to Pair(3, setOf(0)),
+        "6/8" to Pair(6, setOf(0)),
+        "5/4" to Pair(5, setOf(0))
     )
 
     // ── Log e historial ──────────────────────────────────────────────────────
@@ -449,7 +447,6 @@ class MainActivity : AppCompatActivity(), PracticeEngine.Listener {
         val figura = figuras[selectedFigura]
         metro.beatsPerBar = figura?.first ?: 4
         metro.accentBeats = figura?.second ?: emptySet()
-        metro.secondaryBeats = figura?.third ?: emptySet()
         updateFiguraButtons()
     }
 
