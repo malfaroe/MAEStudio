@@ -44,8 +44,9 @@ class SoundPlayer {
         playBuf(buf, rate, ms)
     }
 
-    // El parlante del Galaxy S II casi no reproduce 400-660 Hz: una saturacion suave sube
-    // el volumen percibido sin cambiar la nota ni el pico maximo.
+    // El parlante del Galaxy S II casi no reproduce 400-660 Hz: saturando casi hasta onda
+    // cuadrada el tono queda al maximo digital y gana armonicos agudos que ese parlante
+    // si reproduce. La nota es la misma; el timbre queda mas de alarma.
     private fun loud(x: Double) = tanh(TONE_GAIN * x) / tanh(TONE_GAIN)
 
     private fun playBuf(buf: ShortArray, rate: Int, ms: Int) {
@@ -67,6 +68,6 @@ class SoundPlayer {
     }
 
     private companion object {
-        const val TONE_GAIN = 3.0
+        const val TONE_GAIN = 50.0
     }
 }
