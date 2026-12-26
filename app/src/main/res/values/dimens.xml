@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Slider de Material mide 48 dp fijos; mas bajo para que FOCUS quepa sin scroll en 320x533 dp -->
+    <dimen name="mtrl_slider_widget_height" tools:override="true">32dp</dimen>
+</resources>

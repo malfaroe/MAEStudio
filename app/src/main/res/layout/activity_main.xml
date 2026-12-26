@@ -15,13 +15,13 @@
         android:textStyle="bold"
         android:letterSpacing="0.2"
         android:gravity="center"
-        android:paddingTop="12dp"
-        android:paddingBottom="4dp"/>
+        android:paddingTop="6dp"
+        android:paddingBottom="2dp"/>
 
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/tabLayout"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="40dp"
         app:tabGravity="fill"
         app:tabMode="fixed"
         app:tabTextColor="@color/text_secondary"
@@ -53,7 +53,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="10dp">
 
             <!-- ══ TABATA ══ -->
             <LinearLayout
@@ -61,8 +61,8 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:background="@drawable/section_bg"
-                android:padding="16dp"
-                android:layout_marginBottom="12dp">
+                android:padding="10dp"
+                android:layout_marginBottom="6dp">
 
 
                 <!-- Config (visible when idle) -->
@@ -71,7 +71,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:layout_marginBottom="12dp">
+                    android:layout_marginBottom="6dp">
 
                     <!-- Work row -->
                     <LinearLayout
@@ -79,7 +79,7 @@
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center_vertical"
-                        android:layout_marginBottom="8dp">
+                        android:layout_marginBottom="4dp">
                         <TextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -88,11 +88,13 @@
                             android:textColor="@color/work"
                             android:textSize="15sp"/>
                         <Button
+                        android:insetBottom="0dp"
+                        android:insetTop="0dp"
                             android:id="@+id/btnWorkMinus"
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
+                            android:layout_width="44dp"
+                            android:layout_height="34dp"
                             android:text="-"
-                            android:textSize="20sp"
+                            android:textSize="18sp"
                             style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
                         <TextView
                             android:id="@+id/tvWorkVal"
@@ -104,11 +106,13 @@
                             android:textSize="22sp"
                             android:textStyle="bold"/>
                         <Button
+                        android:insetBottom="0dp"
+                        android:insetTop="0dp"
                             android:id="@+id/btnWorkPlus"
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
+                            android:layout_width="44dp"
+                            android:layout_height="34dp"
                             android:text="+"
-                            android:textSize="20sp"
+                            android:textSize="18sp"
                             style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
                         <TextView
                             android:layout_width="36dp"
@@ -125,7 +129,7 @@
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center_vertical"
-                        android:layout_marginBottom="8dp">
+                        android:layout_marginBottom="4dp">
                         <TextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -134,11 +138,13 @@
                             android:textColor="@color/rest"
                             android:textSize="15sp"/>
                         <Button
+                        android:insetBottom="0dp"
+                        android:insetTop="0dp"
                             android:id="@+id/btnRestMinus"
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
+                            android:layout_width="44dp"
+                            android:layout_height="34dp"
                             android:text="-"
-                            android:textSize="20sp"
+                            android:textSize="18sp"
                             style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
                         <TextView
                             android:id="@+id/tvRestVal"
@@ -150,11 +156,13 @@
                             android:textSize="22sp"
                             android:textStyle="bold"/>
                         <Button
+                        android:insetBottom="0dp"
+                        android:insetTop="0dp"
                             android:id="@+id/btnRestPlus"
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
+                            android:layout_width="44dp"
+                            android:layout_height="34dp"
                             android:text="+"
-                            android:textSize="20sp"
+                            android:textSize="18sp"
                             style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
                         <TextView
                             android:layout_width="36dp"
@@ -179,11 +187,13 @@
                             android:textColor="@color/text_primary"
                             android:textSize="15sp"/>
                         <Button
+                        android:insetBottom="0dp"
+                        android:insetTop="0dp"
                             android:id="@+id/btnCycMinus"
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
+                            android:layout_width="44dp"
+                            android:layout_height="34dp"
                             android:text="-"
-                            android:textSize="20sp"
+                            android:textSize="18sp"
                             style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
                         <TextView
                             android:id="@+id/tvCyclesVal"
@@ -195,11 +205,13 @@
                             android:textSize="22sp"
                             android:textStyle="bold"/>
                         <Button
+                        android:insetBottom="0dp"
+                        android:insetTop="0dp"
                             android:id="@+id/btnCycPlus"
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
+                            android:layout_width="44dp"
+                            android:layout_height="34dp"
                             android:text="+"
-                            android:textSize="20sp"
+                            android:textSize="18sp"
                             style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
                         <TextView
                             android:layout_width="36dp"
@@ -218,7 +230,7 @@
                     android:orientation="vertical"
                     android:gravity="center"
                     android:visibility="gone"
-                    android:layout_marginBottom="12dp">
+                    android:layout_marginBottom="6dp">
 
                     <TextView
                         android:id="@+id/tvPhase"
@@ -226,7 +238,7 @@
                         android:layout_height="wrap_content"
                         android:text="TRABAJO"
                         android:textColor="@color/work"
-                        android:textSize="20sp"
+                        android:textSize="18sp"
                         android:textStyle="bold"
                         android:letterSpacing="0.1"/>
 
@@ -236,7 +248,7 @@
                         android:layout_height="wrap_content"
                         android:text="00:00"
                         android:textColor="@color/work"
-                        android:textSize="64sp"
+                        android:textSize="52sp"
                         android:textStyle="bold"
                         android:fontFamily="monospace"/>
 
@@ -250,9 +262,11 @@
                 </LinearLayout>
 
                 <Button
+                        android:insetBottom="0dp"
+                        android:insetTop="0dp"
                     android:id="@+id/btnTabata"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="40dp"
                     android:text="INICIAR"
                     android:textColor="@color/text_primary"
                     android:textSize="15sp"
@@ -266,7 +280,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:background="@drawable/section_bg"
-                android:padding="16dp">
+                android:padding="10dp">
 
 
                 <LinearLayout
@@ -274,7 +288,7 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:gravity="center"
-                    android:layout_marginBottom="12dp">
+                    android:layout_marginBottom="6dp">
 
                     <!-- Left: -5 / -1 / -0.1 -->
                     <LinearLayout
@@ -283,27 +297,33 @@
                         android:orientation="vertical"
                         android:gravity="center">
                         <Button
+                        android:insetBottom="0dp"
+                        android:insetTop="0dp"
                             android:id="@+id/btnBpm5Minus"
-                            android:layout_width="72dp"
-                            android:layout_height="44dp"
+                            android:layout_width="64dp"
+                            android:layout_height="32dp"
                             android:text="-5"
                             android:textSize="14sp"
                             android:textColor="@color/bpm"
                             android:layout_marginBottom="4dp"
                             style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
                         <Button
+                        android:insetBottom="0dp"
+                        android:insetTop="0dp"
                             android:id="@+id/btnBpm1Minus"
-                            android:layout_width="72dp"
-                            android:layout_height="44dp"
+                            android:layout_width="64dp"
+                            android:layout_height="32dp"
                             android:text="-1"
                             android:textSize="14sp"
                             android:textColor="@color/bpm"
                             android:layout_marginBottom="4dp"
                             style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
                         <Button
+                        android:insetBottom="0dp"
+                        android:insetTop="0dp"
                             android:id="@+id/btnBpmD1Minus"
-                            android:layout_width="72dp"
-                            android:layout_height="44dp"
+                            android:layout_width="64dp"
+                            android:layout_height="32dp"
                             android:text="-0.1"
                             android:textSize="12sp"
                             android:textColor="@color/bpm"
@@ -324,7 +344,7 @@
                             android:gravity="center"
                             android:text="120.0"
                             android:textColor="@color/bpm"
-                            android:textSize="42sp"
+                            android:textSize="36sp"
                             android:textStyle="bold"
                             android:fontFamily="monospace"/>
                         <TextView
@@ -352,27 +372,33 @@
                         android:orientation="vertical"
                         android:gravity="center">
                         <Button
+                        android:insetBottom="0dp"
+                        android:insetTop="0dp"
                             android:id="@+id/btnBpm5Plus"
-                            android:layout_width="72dp"
-                            android:layout_height="44dp"
+                            android:layout_width="64dp"
+                            android:layout_height="32dp"
                             android:text="+5"
                             android:textSize="14sp"
                             android:textColor="@color/bpm"
                             android:layout_marginBottom="4dp"
                             style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
                         <Button
+                        android:insetBottom="0dp"
+                        android:insetTop="0dp"
                             android:id="@+id/btnBpm1Plus"
-                            android:layout_width="72dp"
-                            android:layout_height="44dp"
+                            android:layout_width="64dp"
+                            android:layout_height="32dp"
                             android:text="+1"
                             android:textSize="14sp"
                             android:textColor="@color/bpm"
                             android:layout_marginBottom="4dp"
                             style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
                         <Button
+                        android:insetBottom="0dp"
+                        android:insetTop="0dp"
                             android:id="@+id/btnBpmD1Plus"
-                            android:layout_width="72dp"
-                            android:layout_height="44dp"
+                            android:layout_width="64dp"
+                            android:layout_height="32dp"
                             android:text="+0.1"
                             android:textSize="12sp"
                             android:textColor="@color/bpm"
@@ -386,7 +412,7 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:gravity="center_vertical"
-                    android:layout_marginBottom="10dp">
+                    android:layout_marginBottom="6dp">
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -398,7 +424,7 @@
                     <Button
                         android:id="@+id/btn44"
                         android:layout_width="0dp"
-                        android:layout_height="34dp"
+                        android:layout_height="30dp"
                         android:layout_weight="1"
                         android:text="4/4"
                         android:textSize="12sp"
@@ -410,7 +436,7 @@
                     <Button
                         android:id="@+id/btn34"
                         android:layout_width="0dp"
-                        android:layout_height="34dp"
+                        android:layout_height="30dp"
                         android:layout_weight="1"
                         android:text="3/4"
                         android:textSize="12sp"
@@ -422,7 +448,7 @@
                     <Button
                         android:id="@+id/btn68"
                         android:layout_width="0dp"
-                        android:layout_height="34dp"
+                        android:layout_height="30dp"
                         android:layout_weight="1"
                         android:text="6/8"
                         android:textSize="12sp"
@@ -434,7 +460,7 @@
                     <Button
                         android:id="@+id/btn54"
                         android:layout_width="0dp"
-                        android:layout_height="34dp"
+                        android:layout_height="30dp"
                         android:layout_weight="1"
                         android:text="5/4"
                         android:textSize="12sp"
@@ -450,7 +476,7 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:gravity="center_vertical"
-                    android:layout_marginBottom="8dp">
+                    android:layout_marginBottom="4dp">
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -476,7 +502,7 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:gravity="center_vertical"
-                    android:layout_marginBottom="12dp">
+                    android:layout_marginBottom="6dp">
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -507,9 +533,11 @@
                 </LinearLayout>
 
                 <Button
+                        android:insetBottom="0dp"
+                        android:insetTop="0dp"
                     android:id="@+id/btnMetro"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="40dp"
                     android:text="INICIAR"
                     android:textColor="@color/text_primary"
                     android:textSize="15sp"
