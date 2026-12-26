@@ -7,5 +7,7 @@
         <item name="android:windowBackground">@color/bg</item>
         <item name="android:statusBarColor">@color/bg</item>
         <item name="android:navigationBarColor">@color/bg</item>
+        <!-- Sin el "tic" de sistema al tocar botones (en Samsung suena por defecto) -->
+        <item name="android:soundEffectsEnabled">false</item>
     </style>
 </resources>

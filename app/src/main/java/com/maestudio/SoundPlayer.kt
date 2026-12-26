@@ -27,7 +27,7 @@ class SoundPlayer {
         val attackSamples = (rate * 0.002).toInt()
         for (i in buf.indices) {
             val env  = (if (i < attackSamples) i.toDouble() / attackSamples else 1.0) * exp(-30.0 * i / n)
-            buf[i]   = (env * sin(2.0 * PI * 400.0 * i / rate) * 0.98 * Short.MAX_VALUE).toInt().toShort()
+            buf[i]   = (loud(env * sin(2.0 * PI * 400.0 * i / rate)) * 0.98 * Short.MAX_VALUE).toInt().toShort()
         }
         playBuf(buf, rate, ms)
     }
@@ -39,10 +39,14 @@ class SoundPlayer {
         val attack = (rate * 0.008).toInt()
         for (i in buf.indices) {
             val env = (if (i < attack) i.toDouble() / attack else 1.0) * exp(-4.5 * i / n)
-            buf[i]  = (env * sin(2.0 * PI * freq * i / rate) * 0.95 * Short.MAX_VALUE).toInt().toShort()
+            buf[i]  = (loud(env * sin(2.0 * PI * freq * i / rate)) * 0.95 * Short.MAX_VALUE).toInt().toShort()
         }
         playBuf(buf, rate, ms)
     }
+
+    // El parlante del Galaxy S II casi no reproduce 400-660 Hz: una saturacion suave sube
+    // el volumen percibido sin cambiar la nota ni el pico maximo.
+    private fun loud(x: Double) = tanh(TONE_GAIN * x) / tanh(TONE_GAIN)
 
     private fun playBuf(buf: ShortArray, rate: Int, ms: Int) {
         try {
@@ -60,5 +64,9 @@ class SoundPlayer {
             track.stop()
             track.release()
         } catch (_: Exception) {}
+    }
+
+    private companion object {
+        const val TONE_GAIN = 3.0
     }
 }
