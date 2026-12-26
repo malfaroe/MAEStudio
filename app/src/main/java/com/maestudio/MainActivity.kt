@@ -547,7 +547,7 @@ class MainActivity : AppCompatActivity(), PracticeEngine.Listener {
         }
     }
 
-    // La interfaz se diseno para ~380 dp de ancho; el Galaxy S II tiene 320. En pantallas
+    // La interfaz se diseno para ~360 dp de ancho; el Galaxy S II tiene 320. En pantallas
     // mas angostas se sube la densidad para que todo (textos, botones, dialogos) se vea a escala.
     private fun fitSmallScreen() {
         val dm = resources.displayMetrics
@@ -561,7 +561,7 @@ class MainActivity : AppCompatActivity(), PracticeEngine.Listener {
 
     private companion object {
         const val SETTINGS = PracticeEngine.SETTINGS
-        const val DESIGN_WIDTH_DP = 380f
+        const val DESIGN_WIDTH_DP = 360f
         const val MIN_BPM = 40.0f
         const val MAX_BPM = 240.0f
     }
