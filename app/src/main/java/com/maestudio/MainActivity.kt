@@ -56,7 +56,7 @@ class MainActivity : AppCompatActivity(), PracticeEngine.Listener {
     private val figuras = mapOf(
         "4/4" to Pair(4, setOf(0)),
         "3/4" to Pair(3, setOf(0)),
-        "6/8" to Pair(6, setOf(0, 3)),
+        "6/8" to Pair(6, setOf(0)),
         "5/4" to Pair(5, setOf(0))
     )
 
