@@ -88,6 +88,7 @@ class MainActivity : AppCompatActivity(), PracticeEngine.Listener {
     // ── Lifecycle ─────────────────────────────────────────────────────────────
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        fitSmallScreen()
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         b = ActivityMainBinding.inflate(layoutInflater)
@@ -546,8 +547,21 @@ class MainActivity : AppCompatActivity(), PracticeEngine.Listener {
         }
     }
 
+    // La interfaz se diseno para ~380 dp de ancho; el Galaxy S II tiene 320. En pantallas
+    // mas angostas se sube la densidad para que todo (textos, botones, dialogos) se vea a escala.
+    private fun fitSmallScreen() {
+        val dm = resources.displayMetrics
+        val widthDp = minOf(dm.widthPixels, dm.heightPixels) / dm.density
+        if (widthDp >= DESIGN_WIDTH_DP) return
+        val scale = widthDp / DESIGN_WIDTH_DP
+        dm.density *= scale
+        dm.scaledDensity *= scale
+        dm.densityDpi = (dm.densityDpi * scale).roundToInt()
+    }
+
     private companion object {
         const val SETTINGS = PracticeEngine.SETTINGS
+        const val DESIGN_WIDTH_DP = 380f
         const val MIN_BPM = 40.0f
         const val MAX_BPM = 240.0f
     }
