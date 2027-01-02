@@ -2,6 +2,7 @@ package com.maestudio
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -12,6 +13,7 @@ import android.os.Bundle
 import android.os.Environment
 import android.os.PowerManager
 import android.provider.Settings
+import android.view.KeyEvent
 import android.view.View
 import android.view.WindowManager
 import androidx.activity.result.contract.ActivityResultContracts
@@ -33,6 +35,19 @@ import java.util.Locale
 import kotlin.math.roundToInt
 
 class MainActivity : AppCompatActivity(), PracticeEngine.Listener {
+
+    // Boton Menu (tactil izquierdo) del Galaxy S II: abre el panel de apps abiertas de
+    // MAE Inicio, que tambien reemplaza al boton Inicio, que no funciona.
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.keyCode != KeyEvent.KEYCODE_MENU) return super.dispatchKeyEvent(event)
+        if (event.action == KeyEvent.ACTION_UP) {
+            try {
+                startActivity(Intent("com.mae.launcher.OPEN_APPS"))
+            } catch (_: ActivityNotFoundException) {
+            }
+        }
+        return true
+    }
 
     private lateinit var b: ActivityMainBinding
     private lateinit var store: PracticeStore
